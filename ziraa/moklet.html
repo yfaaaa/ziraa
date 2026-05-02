@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moklet Connect - SMK Telkom Malang</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red: #9E1B1E;
+            --red-deep: #6E1214;
+            --red-bright: #C0272D;
+            --red-glow: rgba(158, 27, 30, 0.25);
+            --red-soft: rgba(158, 27, 30, 0.08);
+            --gold: #D4A843;
+            --gold-soft: rgba(212, 168, 67, 0.15);
+            --white: #FFFFFF;
+            --off-white: #FAF9F7;
+            --gray-50: #F7F6F4;
+            --gray-100: #EEEDE9;
+            --gray-200: #DDDBD5;
+            --gray-400: #9B9690;
+            --gray-600: #5C5750;
+            --dark: #1A1714;
+            --surface: #FFFFFF;
+            --surface-2: #F9F8F6;
+            --border: rgba(0,0,0,0.07);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-red: 0 8px 32px rgba(158,27,30,0.2), 0 2px 8px rgba(158,27,30,0.12);
+        }
+
+        body {
+            background-color: var(--off-white);
+            color: var(--dark);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 10px; }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--red-deep);
+            background: linear-gradient(135deg, #6E1214 0%, #9E1B1E 50%, #7A1518 100%);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(110,18,20,0.4);
+        }
+
+        /* Subtle noise texture on header */
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Gold accent line at top */
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), #F0C060, var(--gold), transparent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            gap: 16px;
+            position: relative;
+        }
+
+        /* Logo with image */
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-img-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-img-box:hover {
+            transform: scale(1.08) rotate(-3deg);
+            box-shadow: 0 4px 16px rgba(212,168,67,0.3);
+        }
+
+        .logo-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-img-box .logo-fallback {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text-wrap {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-sub {
+            font-size: 9px;
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* Gold dot separator */
+        .logo-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            align-self: center;
+            display: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-item:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-item.active {
+            color: #fff;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .nav-item i { font-size: 13px; }
+
+        .user-actions { display: flex; align-items: center; }
+
+        .user-avatar-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--gold);
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .user-avatar-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 4px 16px rgba(212,168,67,0.4);
+        }
+
+        /* ===== LAYOUT ===== */
+        .main-content {
+            display: grid;
+            grid-template-columns: 232px 1fr 272px;
+            gap: 20px;
+            padding: 24px 0 40px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            background: var(--surface);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            height: fit-content;
+            position: sticky;
+            top: 84px;
+        }
+
+        .sidebar-section { margin-bottom: 22px; }
+        .sidebar-section:last-child { margin-bottom: 0; }
+
+        .sidebar-title {
+            font-weight: 700;
+            font-size: 10px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            margin-bottom: 8px;
+            padding: 0 6px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 10px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: all 0.18s;
+            margin-bottom: 2px;
+            font-size: 13.5px;
+            font-weight: 500;
+            color: var(--gray-600);
+        }
+
+        .sidebar-item:hover {
+            background: var(--gray-50);
+            color: var(--dark);
+        }
+
+        .sidebar-item.active {
+            background: var(--red-soft);
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        .sidebar-item i {
+            width: 16px;
+            font-size: 13px;
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        .sidebar-item.active i { opacity: 1; }
+
+        /* Profile card */
+        .profile-card {
+            text-align: center;
+            padding: 16px 8px 18px;
+            margin-bottom: 14px;
+            background: linear-gradient(160deg, var(--red-soft), transparent);
+            border-radius: 10px;
+            border: 1px solid rgba(158,27,30,0.1);
+        }
+
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--red), var(--red-bright));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 10px;
+            font-family: 'Space Mono', monospace;
+            box-shadow: var(--shadow-red);
+        }
+
+        /* ===== FEED ===== */
+        .feed { display: flex; flex-direction: column; gap: 16px; }
+
+        .post-box {
+            background: var(--surface);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .post-box:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .pinned-post {
+            border-top: 3px solid var(--gold);
+            background: linear-gradient(180deg, rgba(212,168,67,0.04) 0%, var(--surface) 60px);
+        }
+
+        .pinned-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            background: var(--gold-soft);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .user-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--red), var(--red-bright));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 17px;
+            font-family: 'Space Mono', monospace;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(158,27,30,0.2);
+        }
+
+        .user-info h3 {
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: var(--dark);
+        }
+
+        .user-details {
+            font-size: 12px;
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--red-soft);
+            color: var(--red);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .post-text {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+        }
+
+        .post-image {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .post-tags {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--gray-50);
+            color: var(--red);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            border: 1px solid rgba(158,27,30,0.1);
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+
+        .tag:hover {
+            background: var(--red-soft);
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 4px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.18s;
+        }
+
+        .action-btn:hover {
+            color: var(--red);
+            background: var(--red-soft);
+        }
+
+        /* ===== RIGHT SIDEBAR ===== */
+        .right-sidebar {
+            background: var(--surface);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            height: fit-content;
+            position: sticky;
+            top: 84px;
+        }
+
+        .search-box {
+            display: flex;
+            margin-bottom: 20px;
+            background: var(--gray-50);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px 13px;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark);
+            outline: none;
+        }
+
+        .search-input::placeholder { color: var(--gray-400); }
+
+        .search-btn {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 0 14px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .search-btn:hover { background: var(--red-bright); }
+
+        .topic-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: padding-left 0.2s;
+        }
+
+        .topic-item:hover { padding-left: 4px; }
+        .topic-item:last-child { border-bottom: none; }
+
+        .topic-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--red);
+        }
+
+        .topic-count {
+            font-size: 11.5px;
+            color: var(--gray-400);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .user-list { display: flex; flex-direction: column; gap: 2px; }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 8px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .user-item:hover { background: var(--gray-50); }
+
+        .user-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22C55E;
+            box-shadow: 0 0 0 2px rgba(34,197,94,0.2);
+            flex-shrink: 0;
+        }
+
+        /* Chat panel */
+        .chat-panel {
+            margin-top: 18px;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .chat-list { max-height: 180px; overflow-y: auto; }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: background 0.15s;
+            margin-bottom: 2px;
+        }
+
+        .chat-item:hover { background: var(--gray-50); }
+
+        .chat-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--red), var(--red-bright));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 12px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* ===== BTN ===== */
+        .btn {
+            padding: 9px 18px;
+            border-radius: 9px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13.5px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: white;
+            box-shadow: 0 2px 8px rgba(158,27,30,0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--red-bright);
+            box-shadow: var(--shadow-red);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active { transform: translateY(0); }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 0;
+            margin-top: 48px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative top border */
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red-deep), var(--red), var(--gold), var(--red), var(--red-deep));
+        }
+
+        /* Noise texture */
+        footer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .footer-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-top {
+            padding: 48px 0 36px;
+            display: grid;
+            grid-template-columns: 1.6fr 1fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .footer-logo-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        .footer-logo-text {
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .footer-logo-sub {
+            font-size: 9px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .footer-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.65;
+            max-width: 220px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .social-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-col-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links li a,
+        .footer-links li span {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+
+        .footer-links li a:hover,
+        .footer-links li span:hover {
+            color: white;
+        }
+
+        .footer-links li i {
+            font-size: 11px;
+            opacity: 0.6;
+            width: 14px;
+        }
+
+        /* Gold accent badge */
+        .footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(212,168,67,0.1);
+            border: 1px solid rgba(212,168,67,0.2);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-top: 8px;
+            width: fit-content;
+        }
+
+        .footer-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.07);
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-copyright {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-copyright .sep {
+            color: rgba(255,255,255,0.15);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+        /* Red dot pattern decoration */
+        .footer-deco {
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            opacity: 0.03;
+            background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 480px;
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--red);
+        }
+
+        .close-modal {
+            background: var(--gray-50);
+            border: 1px solid var(--border);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .close-modal:hover {
+            background: var(--gray-100);
+            color: var(--dark);
+        }
+
+        .form-group { margin-bottom: 14px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--gray-600);
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1px solid var(--gray-200);
+            border-radius: 9px;
+            font-size: 13.5px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--dark);
+            background: var(--gray-50);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            border-color: var(--red);
+            box-shadow: 0 0 0 3px rgba(158,27,30,0.08);
+            background: white;
+        }
+
+        .form-textarea { min-height: 100px; resize: vertical; }
+
+        .image-preview { margin-top: 10px; display: none; }
+        .image-preview img { max-width: 100%; max-height: 150px; border-radius: 9px; }
+
+        /* Chat */
+        .chat-messages {
+            height: 280px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .message { margin-bottom: 10px; display: flex; flex-direction: column; }
+        .message.sent { align-items: flex-end; }
+
+        .message-bubble {
+            max-width: 72%;
+            padding: 8px 13px;
+            border-radius: 12px;
+            background: var(--red);
+            color: white;
+            font-size: 13px;
+        }
+
+        .message.received .message-bubble {
+            background: var(--gray-100);
+            color: var(--dark);
+        }
+
+        .chat-input-area { display: flex; gap: 8px; }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-200);
+            border-radius: 25px;
+            font-size: 13px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+        }
+
+        .chat-input:focus { border-color: var(--red); }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--dark);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 10px;
+            z-index: 2000;
+            transform: translateY(80px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            border-left: 3px solid var(--gold);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Comments */
+        .comments-section { margin-top: 12px; }
+
+        @media (max-width: 1024px) {
+            .main-content { grid-template-columns: 200px 1fr; }
+            .right-sidebar { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .main-content { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .footer-top { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-wrap">
+                    <div class="logo-img-box">
+                        <img src="moklet.png" alt="Moklet" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <span class="logo-fallback" style="display:none;">M</span>
+                    </div>
+                    <div class="logo-text-wrap">
+                        <span class="logo-name">Moklet Connect</span>
+                        <span class="logo-sub">SMK Telkom Malang</span>
+                    </div>
+                </div>
+
+                <div class="nav-menu">
+                    <a class="nav-item active" onclick="showFeed()">
+                        <i class="fas fa-home"></i> Beranda
+                    </a>
+                    <a class="nav-item" onclick="openPostModal()">
+                        <i class="fas fa-plus-circle"></i> Posting
+                    </a>
+                </div>
+
+                <div class="user-actions">
+                    <div class="user-avatar-btn" id="userAvatarBtn"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <div class="sidebar">
+                <div class="profile-card" id="profileCard"></div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Timeline</div>
+                    <div class="sidebar-item active" data-category="semua" onclick="filterPosts('semua', this)">
+                        <i class="fas fa-home"></i> Semua
+                    </div>
+                    <div class="sidebar-item" data-category="pembelajaran" onclick="filterPosts('pembelajaran', this)">
+                        <i class="fas fa-book"></i> Pembelajaran
+                    </div>
+                    <div class="sidebar-item" data-category="suborganisasi" onclick="filterPosts('suborganisasi', this)">
+                        <i class="fas fa-users"></i> Ekskul
+                    </div>
+                    <div class="sidebar-item" data-category="osis" onclick="filterPosts('osis', this)">
+                        <i class="fas fa-flag"></i> OSIS
+                    </div>
+                    <div class="sidebar-item" data-category="informasi" onclick="filterPosts('informasi', this)">
+                        <i class="fas fa-info-circle"></i> Info Sekolah
+                    </div>
+                    <div class="sidebar-item" data-category="komunitas" onclick="filterPosts('komunitas', this)">
+                        <i class="fas fa-lightbulb"></i> Komunitas
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed -->
+            <div class="feed" id="feedContainer"></div>
+
+            <!-- Right Sidebar -->
+            <div class="right-sidebar">
+                <div class="search-box">
+                    <input type="text" id="searchUserInput" class="search-input" placeholder="Cari pengguna...">
+                    <button class="search-btn" onclick="searchUser()"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div class="sidebar-title" style="margin-bottom:10px;">Trending</div>
+                <div class="topic-item">
+                    <span class="topic-name">#MokletJuara</span>
+                    <span class="topic-count">13.4K</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-name">#KantinBuDatik</span>
+                    <span class="topic-count">4.7K</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-name">#Mac</span>
+                    <span class="topic-count">3.6K</span>
+                </div>
+
+                <div class="chat-panel">
+                    <div class="sidebar-title" style="margin-bottom:10px;"><i class="fas fa-comments"></i> &nbsp;Chat</div>
+                    <div id="chatListContainer" class="chat-list"></div>
+                </div>
+
+                <div class="sidebar-title" style="margin-top:16px; margin-bottom:10px;">Online</div>
+                <div id="onlineUsersList" class="user-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-deco"></div>
+        <div class="footer-inner">
+            <div class="container">
+                <div class="footer-top">
+                    <!-- Brand -->
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <div class="footer-logo-img">
+                                <img src="moklet.png" alt="Moklet" onerror="this.style.display='none'">
+                            </div>
+                            <div>
+                                <div class="footer-logo-text">Moklet Connect</div>
+                                <div class="footer-logo-sub">SMK Telkom Malang</div>
+                            </div>
+                        </div>
+                        <p class="footer-desc">Platform sosial internal untuk siswa, guru, dan komunitas Mokleters. Berbagi, berkolaborasi, berkembang bersama.</p>
+                        <div class="footer-badge">Mokleters Official Platform</div>
+                        <div class="footer-social">
+                            <a class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a class="social-btn" title="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a class="social-btn" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                            <a class="social-btn" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Navigasi -->
+                    <div>
+                        <div class="footer-col-title">Navigasi</div>
+                        <ul class="footer-links">
+                            <li><span onclick="showFeed()"><i class="fas fa-home"></i> Beranda</span></li>
+                            <li><span onclick="openPostModal()"><i class="fas fa-plus-circle"></i> Buat Postingan</span></li>
+                            <li><span><i class="fas fa-users"></i> Komunitas</span></li>
+                            <li><span><i class="fas fa-calendar"></i> Kalender Sekolah</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Kontak -->
+                    <div>
+                        <div class="footer-col-title">Kontak</div>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-map-marker-alt"></i> Jl. Danau Ranau, Malang</a></li>
+                            <li><a href="mailto:info@smktelkom-mlg.sch.id"><i class="fas fa-envelope"></i> info@smktelkom-mlg.sch.id</a></li>
+                            <li><a href="#"><i class="fas fa-phone"></i> (0341) 000-0000</a></li>
+                            <li><a href="#"><i class="fas fa-globe"></i> smktelkom-mlg.sch.id</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Lainnya -->
+                    <div>
+                        <div class="footer-col-title">Lainnya</div>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-shield-alt"></i> Privasi</a></li>
+                            <li><a href="#"><i class="fas fa-file-alt"></i> Syarat & Ketentuan</a></li>
+                            <li><a href="#"><i class="fas fa-question-circle"></i> Bantuan</a></li>
+                            <li><a href="#"><i class="fas fa-bug"></i> Laporkan Bug</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bottom bar -->
+                <div class="footer-bottom">
+                    <div class="footer-copyright">
+                        <span>&copy; 2025 Moklet Connect</span>
+                        <span class="sep">·</span>
+                        <span>Dibuat oleh Mokleters</span>
+                        <span class="sep">·</span>
+                        <span>SMK Telkom Malang</span>
+                    </div>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privasi</a>
+                        <a href="#">Ketentuan</a>
+                        <a href="#">Cookie</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Posting -->
+    <div id="postModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Buat Postingan</h2>
+                <button class="close-modal" onclick="closeModal('postModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="postCategory" class="form-select">
+                    <option value="umum">Umum</option>
+                    <option value="pembelajaran">Pembelajaran</option>
+                    <option value="suborganisasi">Ekskul</option>
+                    <option value="osis">OSIS</option>
+                    <option value="informasi">Info Sekolah</option>
+                    <option value="komunitas">Komunitas</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Konten</label>
+                <textarea id="postContent" class="form-textarea" placeholder="Apa yang ingin kamu bagikan?"></textarea>
+            </div>
+            <div class="form-group">
+                <label>📷 Foto (opsional)</label>
+                <input type="file" id="postImage" accept="image/*">
+                <div id="imagePreview" class="image-preview">
+                    <img id="previewImg" src="">
+                    <button type="button" onclick="removeImage()" style="background:var(--red); color:white; border:none; padding:5px 10px; border-radius:7px; margin-top:8px; cursor:pointer; font-size:12px;">Hapus</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Tag (pisahkan dengan koma)</label>
+                <input type="text" id="postTags" class="form-input" placeholder="Contoh: #Moklet, #Prestasi">
+            </div>
+            <button class="btn btn-primary" style="width:100%;" onclick="createPost()">
+                <i class="fas fa-paper-plane"></i> Posting Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Chat -->
+    <div id="chatModal" class="modal">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="chatWithName"></h2>
+                <button class="close-modal" onclick="closeModal('chatModal')">&times;</button>
+            </div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Tulis pesan...">
+                <button class="btn btn-primary" style="padding:10px 16px;" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script>
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) window.location.href = 'login.html';
+
+        let allPosts = JSON.parse(localStorage.getItem('moklet_posts') || '[]');
+        let chats = JSON.parse(localStorage.getItem('moklet_chats') || '{}');
+        let currentFilter = "semua";
+        let activeChatUser = null;
+
+        if (allPosts.length === 0) {
+            allPosts = [
+                { id: 1, author: "KESISWAAN SMK Telkom Malang", authorUsername: "@kesiswaan", authorAvatar: "K", content: "📢 PENGUMUMAN SEKOLAH!\n\nKepada Siswa kelas X dan XI, diharapkan kehadirannya pada Upacara Bendera hari Senin, 13 Oktober 2025 pukul 06.15 WIB di lapangan MANATAHAN.\n\nSeragam lengkap (putih putih, dasi hitam, ikat pinggang, topi SMK Telkom, kaos kaki putih, sepatu pantofel hitam).\n\nPUTRA rambut wajib pendek, PUTRI wajib hijab dan ciput!", tags: ["#Kesiswaan", "#Pengumuman", "#Upacara"], category: "informasi", likes: 3220, comments: [], image: null, time: new Date().toLocaleString('id-ID'), pinned: true },
+                { id: 2, author: "MOKLETERS", authorUsername: "@mokleters", authorAvatar: "M", content: "Halo Mokleters! Buat kalian yang mau ambil jersey PO Extend Vol.2 bisa diambil hari ini di jam istirahat pertama di Depan Ruang RO! 🔥", tags: ["#Mokleters", "#Jersey"], category: "komunitas", likes: 28, comments: [], image: null, time: new Date().toLocaleString('id-ID'), pinned: false },
+                { id: 3, author: "Aina Nuzila", authorUsername: "@aina", authorAvatar: "A", content: "Menuju H-1 Regenerasi Ketua Suborganisasi\n\n📅 Selasa, 14 Oktober 2025\n⏰ 15.35 - 17.00 WIB\n📍 Ruangan 33 dan 34\n\nTolong jangan terlambat! ✌️", tags: ["#Pustel", "#Regenerasi"], category: "suborganisasi", likes: 35, comments: [], image: null, time: new Date().toLocaleString('id-ID'), pinned: false }
+            ];
+            localStorage.setItem('moklet_posts', JSON.stringify(allPosts));
+        }
+
+        function updateProfileUI() {
+            document.getElementById('profileCard').innerHTML = `
+                <div class="profile-avatar">${currentUser.avatar || currentUser.name.charAt(0)}</div>
+                <div style="font-weight:700; font-size:14px; margin-bottom:2px;">${currentUser.name}</div>
+                <div style="font-size:11px; color:var(--gray-400); margin-bottom:4px;">${currentUser.username}</div>
+                <div style="font-size:11px; color:var(--gray-400);">${currentUser.bio || 'Mokleters sejati!'}</div>
+                <button onclick="logout()" style="margin-top:12px; background:var(--red-soft); color:var(--red); border:none; padding:6px 14px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:700; font-family:inherit; transition:all 0.2s;" onmouseover="this.style.background='var(--red)';this.style.color='white'" onmouseout="this.style.background='var(--red-soft)';this.style.color='var(--red)'">
+                    <i class="fas fa-sign-out-alt"></i> Keluar
+                </button>
+            `;
+            document.getElementById('userAvatarBtn').textContent = currentUser.avatar || currentUser.name.charAt(0);
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'login.html';
+        }
+
+        function renderFeed() {
+            const container = document.getElementById('feedContainer');
+            let filtered = [...allPosts];
+            if (currentFilter !== "semua") filtered = filtered.filter(p => p.category === currentFilter);
+            filtered.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="post-box" style="text-align:center; padding:40px 20px; color:var(--gray-400);">Belum ada postingan. Jadi yang pertama! 🚀</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map(post => `
+                <div class="post-box ${post.pinned ? 'pinned-post' : ''}">
+                    ${post.pinned ? '<div class="pinned-label"><i class="fas fa-thumbtack"></i> Disematkan</div>' : ''}
+                    <div class="post-header">
+                        <div class="user-avatar">${post.authorAvatar}</div>
+                        <div class="user-info">
+                            <h3>${post.author}</h3>
+                            <div class="user-details">
+                                <span class="badge">${post.authorUsername}</span>
+                                <span>· ${post.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <div class="post-text">${post.content.replace(/\n/g, '<br>')}</div>
+                        ${post.image ? `<img src="${post.image}" class="post-image">` : ''}
+                    </div>
+                    <div class="post-tags">${post.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+                    <div class="post-actions">
+                        <button class="action-btn" onclick="likePost(${post.id})"><i class="far fa-heart"></i> ${post.likes}</button>
+                        <button class="action-btn" onclick="toggleComments(${post.id})"><i class="far fa-comment"></i> ${post.comments.length}</button>
+                        <button class="action-btn" onclick="sharePost(${post.id})"><i class="far fa-share-square"></i> Bagikan</button>
+                    </div>
+                    <div id="comments-${post.id}" class="comments-section" style="display:none;"></div>
+                </div>
+            `).join('');
+        }
+
+        function likePost(postId) {
+            const post = allPosts.find(p => p.id === postId);
+            if (post) { post.likes++; localStorage.setItem('moklet_posts', JSON.stringify(allPosts)); renderFeed(); showToast('❤️ Disukai!'); }
+        }
+
+        function toggleComments(postId) {
+            const section = document.getElementById(`comments-${postId}`);
+            const post = allPosts.find(p => p.id === postId);
+            if (section.style.display === 'block') { section.style.display = 'none'; return; }
+            section.style.display = 'block';
+            section.innerHTML = `
+                <div style="margin-top:12px; border-top:1px solid var(--border); padding-top:12px;">
+                    ${post.comments.map(c => `<div style="padding:8px 0; border-bottom:1px solid var(--border); font-size:13px;"><strong>${c.author}</strong> <span style="font-size:11px; color:var(--gray-400);">${c.time}</span><div style="margin-top:2px; color:var(--gray-600);">${c.text}</div></div>`).join('')}
+                    <div style="display:flex; gap:8px; margin-top:10px;">
+                        <input type="text" id="comment-input-${postId}" placeholder="Tulis komentar..." style="flex:1; padding:8px 12px; border:1px solid var(--gray-200); border-radius:20px; font-size:13px; font-family:inherit; outline:none;">
+                        <button onclick="addComment(${postId})" style="background:var(--red); color:white; border:none; padding:8px 16px; border-radius:20px; cursor:pointer; font-size:13px; font-family:inherit; font-weight:600;">Kirim</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const text = input.value.trim();
+            if (!text) return;
+            const post = allPosts.find(p => p.id === postId);
+            if (post) { post.comments.push({ author: currentUser.name, text, time: new Date().toLocaleTimeString() }); localStorage.setItem('moklet_posts', JSON.stringify(allPosts)); renderFeed(); showToast('💬 Komentar ditambahkan!'); }
+        }
+
+        function sharePost(postId) { navigator.clipboard.writeText(window.location.href); showToast('📋 Link disalin!'); }
+
+        function filterPosts(category, element) {
+            currentFilter = category;
+            document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('active'));
+            if (element) element.classList.add('active');
+            renderFeed();
+        }
+
+        function showFeed() { filterPosts('semua', document.querySelector('.sidebar-item[data-category="semua"]')); }
+
+        let currentImageData = null;
+        document.getElementById('postImage')?.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) { currentImageData = ev.target.result; document.getElementById('previewImg').src = currentImageData; document.getElementById('imagePreview').style.display = 'block'; };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function removeImage() { currentImageData = null; document.getElementById('postImage').value = ''; document.getElementById('imagePreview').style.display = 'none'; }
+        function openPostModal() { document.getElementById('postModal').style.display = 'flex'; }
+
+        function createPost() {
+            const content = document.getElementById('postContent').value.trim();
+            if (!content) { showToast('❌ Isi konten dulu ya!'); return; }
+            const category = document.getElementById('postCategory').value;
+            const tags = document.getElementById('postTags').value;
+            const tagArray = tags ? tags.split(',').map(t => t.trim().startsWith('#') ? t.trim() : '#' + t.trim()) : [];
+            allPosts.unshift({ id: Date.now(), author: currentUser.name, authorUsername: currentUser.username, authorAvatar: currentUser.avatar || currentUser.name.charAt(0), content, tags: tagArray, category, likes: 0, comments: [], image: currentImageData || null, time: new Date().toLocaleString('id-ID'), pinned: false });
+            localStorage.setItem('moklet_posts', JSON.stringify(allPosts));
+            document.getElementById('postContent').value = ''; document.getElementById('postTags').value = ''; document.getElementById('postCategory').value = 'umum'; removeImage(); closeModal('postModal'); renderFeed(); showToast('✅ Postingan berhasil dibuat!');
+        }
+
+        function renderChatList() {
+            const container = document.getElementById('chatListContainer');
+            let userChats = [];
+            for (let chatId in chats) {
+                if (chatId.includes(currentUser.username)) {
+                    let other = chatId.replace(currentUser.username, '').replace('_', '');
+                    if (other.startsWith('_')) other = other.substring(1);
+                    if (other && other !== currentUser.username) userChats.push({ chatId, otherUser: other });
+                }
+            }
+            if (userChats.length === 0) { container.innerHTML = '<div style="text-align:center; color:var(--gray-400); padding:10px; font-size:12px;">Belum ada chat</div>'; return; }
+            container.innerHTML = userChats.map(chat => `<div class="chat-item" onclick="openChat('${chat.otherUser}')"><div class="chat-avatar">${chat.otherUser.charAt(1) || 'U'}</div><div style="font-size:13px; font-weight:600;">${chat.otherUser}</div></div>`).join('');
+        }
+
+        function searchUser() {
+            const query = document.getElementById('searchUserInput').value.trim();
+            if (!query) return;
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const found = users.find(u => u.username !== currentUser.username && u.username.toLowerCase().includes(query.toLowerCase()));
+            if (found) openChat(found.username); else showToast('❌ User tidak ditemukan');
+        }
+
+        function openChat(username) { activeChatUser = username; document.getElementById('chatWithName').innerHTML = `<i class="fas fa-user"></i> ${username}`; loadChatMessages(username); document.getElementById('chatModal').style.display = 'flex'; }
+
+        function loadChatMessages(otherUser) {
+            const chatId = [currentUser.username, otherUser].sort().join('_');
+            if (!chats[chatId]) chats[chatId] = [];
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = chats[chatId].map(msg => `<div class="message ${msg.sender === currentUser.username ? 'sent' : 'received'}"><div class="message-bubble">${msg.text}</div><small style="font-size:10px; color:var(--gray-400); margin-top:2px;">${msg.time}</small></div>`).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput'); const text = input.value.trim();
+            if (!text || !activeChatUser) return;
+            const chatId = [currentUser.username, activeChatUser].sort().join('_');
+            if (!chats[chatId]) chats[chatId] = [];
+            chats[chatId].push({ sender: currentUser.username, text, time: new Date().toLocaleTimeString() });
+            localStorage.setItem('moklet_chats', JSON.stringify(chats)); input.value = ''; loadChatMessages(activeChatUser); renderChatList();
+        }
+
+        function updateOnlineUsers() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const online = users.filter(u => u.username !== currentUser.username);
+            document.getElementById('onlineUsersList').innerHTML = online.map(u => `<div class="user-item" onclick="openChat('${u.username}')"><div class="user-status"></div><div><div style="font-weight:600; font-size:13px;">${u.username}</div><div style="font-size:11px; color:var(--gray-400);">${u.name}</div></div></div>`).join('');
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast'); toast.textContent = msg; toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function init() { updateProfileUI(); renderFeed(); renderChatList(); updateOnlineUsers(); setInterval(updateOnlineUsers, 5000); }
+        init();
+    </script>
+</body>
+</html>
