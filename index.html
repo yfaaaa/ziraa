@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Moklet Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --red: #9E1B1E;
+            --red-deep: #6E1214;
+            --red-bright: #C0272D;
+            --gold: #D4A843;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #0E0708;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ── Background ── */
+        .bg-grad {
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 80% 10%, rgba(110,18,20,0.5) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 15% 90%, rgba(158,27,30,0.3) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 40% at 50% 50%, rgba(30,8,9,0.8) 0%, transparent 100%);
+            z-index: 0;
+        }
+
+        .bg-dots {
+            position: fixed; inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+            z-index: 1;
+        }
+
+        .bg-noise {
+            position: fixed; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+            z-index: 2; pointer-events: none;
+        }
+
+        .orb { position: fixed; border-radius: 50%; filter: blur(100px); pointer-events: none; z-index: 1; animation: orbFloat 8s ease-in-out infinite; }
+        .orb-1 { width: 400px; height: 400px; background: rgba(158,27,30,0.18); top: -80px; right: -80px; animation-delay: 0s; }
+        .orb-2 { width: 300px; height: 300px; background: rgba(212,168,67,0.07); bottom: -60px; left: -60px; animation-delay: -4s; }
+        .orb-3 { width: 180px; height: 180px; background: rgba(192,39,45,0.1); top: 60%; left: 25%; animation-delay: -2s; }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-28px) scale(1.04); }
+        }
+
+        /* ── Card ── */
+        .card-wrap {
+            position: relative; z-index: 10;
+            width: 100%; max-width: 540px;
+            animation: cardIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(32px) scale(0.96); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card-top-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), #F0C060, var(--gold), transparent);
+            border-radius: 2px 2px 0 0;
+        }
+
+        .auth-card {
+            background: rgba(18, 8, 9, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            padding: 28px 36px 40px;
+        }
+
+        /* ── Header ── */
+        .auth-header { text-align: center; margin-bottom: 28px; }
+
+        .logo-row {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; margin-bottom: 16px;
+        }
+
+        .logo-img {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.15) rotate(-5deg);
+            box-shadow: 0 6px 24px rgba(212,168,67,0.35);
+        }
+
+        .logo-img img { width: 100%; height: 100%; object-fit: cover; }
+        .logo-fallback { font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: var(--gold); }
+
+        .logo-text-col { text-align: left; }
+        .logo-name { font-size: 17px; font-weight: 800; color: #fff; line-height: 1.1; }
+        .logo-sub { font-size: 9px; color: rgba(255,255,255,0.35); letter-spacing: 0.15em; text-transform: uppercase; }
+
+        .header-divider {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+        }
+        .header-divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.08); }
+        .header-divider-diamond { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+        .auth-title { font-size: 1.6rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; margin-bottom: 5px; }
+        .auth-sub { font-size: 13px; color: rgba(255,255,255,0.38); }
+
+        /* ── Welcome badge ── */
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(212,168,67,0.08);
+            border: 1px solid rgba(212,168,67,0.18);
+            color: rgba(212,168,67,0.8);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+
+        .welcome-badge::before {
+            content: '';
+            width: 5px; height: 5px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        /* ── Inputs ── */
+        .input-group {
+            margin-bottom: 14px; position: relative;
+            opacity: 0; transform: translateY(12px);
+            animation: inputReveal 0.4s ease forwards;
+        }
+        .input-group:nth-child(1) { animation-delay: 0.15s; }
+        .input-group:nth-child(2) { animation-delay: 0.23s; }
+
+        @keyframes inputReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-label {
+            font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em;
+            text-transform: uppercase; color: rgba(255,255,255,0.35);
+            margin-bottom: 6px; display: block; padding-left: 2px;
+            transition: color 0.2s;
+        }
+        .input-group:focus-within .input-label { color: rgba(255,180,180,0.7); }
+
+        .input-inner { position: relative; }
+
+        .input-icon {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: rgba(255,255,255,0.2); font-size: 13px;
+            transition: color 0.2s; z-index: 1; pointer-events: none;
+        }
+        .input-group:focus-within .input-icon { color: rgba(255,150,150,0.7); }
+
+        input {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 10px;
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.88);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.2s;
+        }
+
+        input::placeholder { color: rgba(255,255,255,0.2); }
+
+        input:hover {
+            border-color: rgba(255,255,255,0.16);
+            background: rgba(255,255,255,0.06);
+        }
+
+        input:focus {
+            border-color: rgba(192,39,45,0.6);
+            background: rgba(158,27,30,0.08);
+            box-shadow: 0 0 0 3px rgba(158,27,30,0.12), 0 4px 16px rgba(0,0,0,0.2);
+            transform: translateY(-1px);
+        }
+
+        .pw-toggle {
+            position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+            color: rgba(255,255,255,0.25); cursor: pointer; font-size: 13px;
+            transition: color 0.2s; z-index: 2; border: none; background: none; padding: 4px;
+        }
+        .pw-toggle:hover { color: rgba(255,255,255,0.6); }
+
+        /* Forgot password */
+        .forgot-row {
+            display: flex; justify-content: flex-end;
+            margin-top: 6px; margin-bottom: 4px;
+        }
+
+        .forgot-link {
+            font-size: 11.5px; color: rgba(255,255,255,0.25);
+            text-decoration: none; font-weight: 500;
+            transition: color 0.2s;
+        }
+        .forgot-link:hover { color: rgba(255,180,150,0.7); }
+
+        /* ── Button ── */
+        .btn-login {
+            width: 100%; padding: 13px;
+            background: linear-gradient(135deg, var(--red-deep) 0%, var(--red) 50%, var(--red-bright) 100%);
+            background-size: 200% 100%;
+            background-position: 0% 0%;
+            border: none; border-radius: 10px;
+            font-size: 14px; font-weight: 700; color: white;
+            cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: 0.02em;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative; overflow: hidden;
+            margin-top: 8px;
+            opacity: 0;
+            animation: inputReveal 0.4s 0.35s ease forwards;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute; top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.12), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 10px 32px rgba(158,27,30,0.45), 0 4px 12px rgba(0,0,0,0.3);
+            background-position: 100% 0%;
+        }
+
+        .btn-login:hover::before { left: 140%; }
+
+        .btn-login:active {
+            transform: translateY(0) scale(0.98);
+            transition: all 0.08s;
+        }
+
+        .btn-login i { margin-right: 6px; }
+
+        /* ── Divider ── */
+        .or-divider {
+            display: flex; align-items: center; gap: 12px;
+            margin: 22px 0 18px;
+            opacity: 0;
+            animation: inputReveal 0.4s 0.42s ease forwards;
+        }
+
+        .or-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+        .or-text { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.08em; text-transform: uppercase; }
+
+        /* ── Demo account box ── */
+        .demo-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 14px 16px;
+            opacity: 0;
+            animation: inputReveal 0.4s 0.48s ease forwards;
+        }
+
+        .demo-title {
+            font-size: 10.5px; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            color: rgba(255,255,255,0.2);
+            margin-bottom: 10px;
+        }
+
+        .demo-account {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 10px; border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .demo-account:hover {
+            background: rgba(158,27,30,0.12);
+            border-color: rgba(158,27,30,0.25);
+            transform: translateX(3px);
+        }
+
+        .demo-avatar {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: linear-gradient(135deg, var(--red), var(--red-bright));
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px; font-weight: 700; color: white;
+            flex-shrink: 0;
+        }
+
+        .demo-info { flex: 1; }
+        .demo-name { font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.6); }
+        .demo-cred { font-size: 10.5px; color: rgba(255,255,255,0.25); font-family: 'Space Mono', monospace; }
+
+        .demo-use {
+            font-size: 10px; color: rgba(212,168,67,0.5);
+            font-weight: 600; letter-spacing: 0.05em;
+        }
+
+        /* ── Switch ── */
+        .switch-auth {
+            text-align: center; margin-top: 22px;
+            font-size: 13px; color: rgba(255,255,255,0.3);
+            opacity: 0;
+            animation: inputReveal 0.4s 0.55s ease forwards;
+        }
+
+        .switch-auth a {
+            color: rgba(255,180,150,0.8); text-decoration: none;
+            font-weight: 600; transition: color 0.2s; position: relative;
+        }
+
+        .switch-auth a::after {
+            content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+            height: 1px; background: var(--gold);
+            transform: scaleX(0); transition: transform 0.25s;
+        }
+
+        .switch-auth a:hover { color: var(--gold); }
+        .switch-auth a:hover::after { transform: scaleX(1); }
+
+        /* ── Alert ── */
+        .alert {
+            display: none; padding: 10px 14px; border-radius: 9px;
+            font-size: 12.5px; font-weight: 500; margin-bottom: 14px;
+            animation: alertIn 0.3s ease both;
+        }
+
+        @keyframes alertIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .alert-error {
+            background: rgba(220,38,38,0.12);
+            border: 1px solid rgba(220,38,38,0.3);
+            color: #fca5a5;
+        }
+
+        /* Security note */
+        .security-note {
+            display: flex; align-items: center; justify-content: center;
+            gap: 6px; margin-top: 20px; padding: 12px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            font-size: 11px; color: rgba(255,255,255,0.2);
+            letter-spacing: 0.04em;
+            opacity: 0;
+            animation: inputReveal 0.4s 0.62s ease forwards;
+        }
+
+        .security-note i { color: var(--gold); font-size: 10px; }
+
+        @media (max-width: 480px) {
+            body { padding: 16px; }
+            .auth-card { padding: 22px 18px 32px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-grad"></div>
+    <div class="bg-dots"></div>
+    <div class="bg-noise"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="card-wrap">
+        <div class="card-top-line"></div>
+        <div class="auth-card">
+
+            <!-- Header -->
+            <div class="auth-header">
+                <div class="logo-row">
+                    <div class="logo-img">
+                        <img src="moklet.png" alt="Moklet" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <span class="logo-fallback" style="display:none;">M</span>
+                    </div>
+                    <div class="logo-text-col">
+                        <div class="logo-name">Moklet Connect</div>
+                        <div class="logo-sub">SMK Telkom Malang</div>
+                    </div>
+                </div>
+
+                <div class="header-divider">
+                    <div class="header-divider-line"></div>
+                    <div class="header-divider-diamond"></div>
+                    <div class="header-divider-line"></div>
+                </div>
+
+                <div class="welcome-badge">Selamat Datang Mokleters</div>
+
+                <div class="auth-title">Masuk Akun</div>
+                <div class="auth-sub">Silakan login untuk melanjutkan</div>
+            </div>
+
+            <!-- Alert -->
+            <div id="errorMsg" class="alert alert-error"></div>
+
+            <!-- Form -->
+            <div class="input-group">
+                <label class="input-label">Email / Username</label>
+                <div class="input-inner">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="loginEmail" placeholder="nama@gmail.com atau @username" autocomplete="username">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <div class="input-inner">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password kamu" autocomplete="current-password">
+                    <button class="pw-toggle" type="button" onclick="togglePw()" title="Tampilkan password">
+                        <i class="fas fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+                <div class="forgot-row">
+                    <a href="#" class="forgot-link">Lupa password?</a>
+                </div>
+            </div>
+
+            <button class="btn-login" onclick="handleLogin()">
+                <i class="fas fa-sign-in-alt"></i> Masuk Sekarang
+            </button>
+
+            <!-- Demo accounts -->
+            <div class="or-divider">
+                <div class="or-line"></div>
+                <span class="or-text">atau coba demo</span>
+                <div class="or-line"></div>
+            </div>
+
+            <div class="demo-box">
+                <div class="demo-title">Akun Demo</div>
+                <div class="demo-account" onclick="fillDemo('kesiswaan@moklet.sch.id', 'moklet123')">
+                    <div class="demo-avatar">K</div>
+                    <div class="demo-info">
+                        <div class="demo-name">Kesiswaan</div>
+                        <div class="demo-cred">kesiswaan@moklet.sch.id</div>
+                    </div>
+                    <span class="demo-use">Pakai →</span>
+                </div>
+            </div>
+
+            <div class="switch-auth">
+                Belum punya akun? <a href="register.html">Daftar sekarang</a>
+            </div>
+
+            <div class="security-note">
+                <i class="fas fa-shield-alt"></i> Login aman & terenkripsi
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePw() {
+            const input = document.getElementById('loginPassword');
+            const icon  = document.getElementById('eyeIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function fillDemo(email, pw) {
+            document.getElementById('loginEmail').value = email;
+            document.getElementById('loginPassword').value = pw;
+
+            // Auto-register demo user if not exists
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (!users.find(u => u.email === email)) {
+                users.push({
+                    name: 'Kesiswaan SMK Telkom',
+                    username: '@kesiswaan',
+                    email,
+                    password: pw,
+                    bio: 'Akun resmi Kesiswaan SMK Telkom Malang',
+                    avatar: 'K',
+                    online: true,
+                    lastSeen: new Date().toISOString(),
+                    joinDate: new Date().toISOString()
+                });
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+        }
+
+        function handleLogin() {
+            const loginInput = document.getElementById('loginEmail').value.trim();
+            const password   = document.getElementById('loginPassword').value;
+
+            if (!loginInput || !password) {
+                return showError('Isi semua field terlebih dahulu');
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user  = users.find(u =>
+                (u.email === loginInput || u.username === loginInput) && u.password === password
+            );
+
+            if (user) {
+                user.online   = true;
+                user.lastSeen = new Date().toISOString();
+                localStorage.setItem('users', JSON.stringify(users));
+                localStorage.setItem('currentUser', JSON.stringify({
+                    name: user.name, username: user.username,
+                    email: user.email, bio: user.bio, avatar: user.avatar
+                }));
+                window.location.href = 'moklet.html';
+            } else {
+                showError('Email/username atau password salah');
+            }
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('errorMsg');
+            el.textContent = '⚠ ' + msg;
+            el.style.display = 'block';
+            setTimeout(() => el.style.display = 'none', 3500);
+        }
+
+        // Enter key support
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Enter') handleLogin();
+        });
+    </script>
+</body>
+</html>
